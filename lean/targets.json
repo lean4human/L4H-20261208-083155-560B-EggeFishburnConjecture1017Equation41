@@ -24,6 +24,30 @@
           "value": "Egge 分别计数了同时避免 321 与 1423，以及同时避免 321 与 3124 的两类 Fishburn 置换。该公式给出这两类的交集大小。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 4 is included. At n = 3 the avoider count is 4 and the proposed right hand side is 5.",
+        "correspondence": {
+          "conclusion": "The cardinality of this set is F_n + 2.",
+          "correspondence": "The frozen Lean file represents each permutation by a unique one-line list, translates the index constraints to zero-based positions, and expresses the count using Set.ncard and Nat.fib (n + 1) + 2.",
+          "definitions": "Source §1 pp. 1 and 3 gives the Fishburn condition and classical subsequence avoidance. Source §1 p. 4 gives F_0 = F_1 = 1 and the Fibonacci recurrence.",
+          "hypotheses": "Length n is a natural number at least 4. Each counted object is a permutation of [n] with the Fishburn condition and all three classical avoidance conditions.",
+          "reviewer": "site-review-tKQIirmDgOi9Cb8dIw7hShV2VF-fmTfTG60OBeqNQjw",
+          "scope": "Equation (41) is the single registered clause of Conjecture 10.17. Equations (38)–(40), (42) and (43) have separate bases, formulas and ranges.",
+          "source_statement": "Egge, arXiv:2208.01484v1, §10, Conjecture 10.17, equation (41), p. 39, |F_n(321,1423,3124)| = F_n + 2 for n ≥ 4."
+        },
+        "dependencies": "Frozen Target.lean compiles with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Its predicates were checked against FishburnDefs and NonnestingDefs at TrureTuring 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+        "domains": "Natural sizes n, natural values 1 through n each occurring exactly once, zero-based list indices and natural cardinality and Fibonacci values.",
+        "evidence": {
+          "audit_sha256": "95253e4d03fa249c35a38f336414dab20643626c4b17d704fafe14954fe529c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d17dd121573acc6913535dde06afe74fdcfd007ed66a752fb5a2f5b09fc2134c"
+        },
+        "nonvacuity": "The identity permutation always belongs to the class. For n = 4 the independently enumerated count is 7 and agrees with the right hand side.",
+        "preparer": "site-publication-29ff5de319e5d3beadd18758c15e9a9079bc005a",
+        "reviewer": "site-review-tKQIirmDgOi9Cb8dIw7hShV2VF-fmTfTG60OBeqNQjw",
+        "source_sha256": "f7b39d18d1b2043953795749734f47ac647029de2dad2bbd63b4d5aa952dc708",
+        "target_digest": "41d342ade34430c8fbde5f531511c0e42b048af26fb839783134bf20da41a3a5"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "29ff5de319e5d3beadd18758c15e9a9079bc005a",
         "sha256": "f7b39d18d1b2043953795749734f47ac647029de2dad2bbd63b4d5aa952dc708"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41d342ade34430c8fbde5f531511c0e42b048af26fb839783134bf20da41a3a5"
     }
   }
