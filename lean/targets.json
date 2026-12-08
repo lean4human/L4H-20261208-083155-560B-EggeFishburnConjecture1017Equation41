@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-083155-560B-EggeFishburnConjecture1017Equation41",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of $\\{1,\\ldots,n\\}$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ satisfying $\\pi_i=\\pi_j+1<\\pi_{i+1}$. It avoids a classical pattern if no subsequence has the same length and relative order as that pattern. Write $F_n(321,1423,3124)$ for the set of length-$n$ Fishburn permutations avoiding all three patterns.\n\nDefine the Fibonacci numbers by $F_0=F_1=1$ and $F_m=F_{m-1}+F_{m-2}$ for $m\\ge 2$. Egge conjectured that for every integer $n\\ge 4$,\n\n$$\n\\lvert F_n(321,1423,3124)\\rvert=F_n+2.\n$$",
+          "title": "Egge’s Conjecture 10.17, equation (41), on Fibonacci counts of Fishburn permutations avoiding 321, 1423 and 3124",
+          "value": "Egge enumerated the classes avoiding 321 with either 1423 or 3124 separately. This formula gives the cardinality of their intersection."
+        },
+        "zh": {
+          "statement": "设 $\\pi=\\pi_1\\cdots\\pi_n$ 是 $\\{1,\\ldots,n\\}$ 的置换。若不存在下标 $1\\le i<i+1<j\\le n$ 满足 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若置换没有与某个经典模式长度和相对大小次序相同的子序列，则称它避免该模式。记 $F_n(321,1423,3124)$ 为长度为 $n$ 且同时避免这三个经典模式的 Fishburn 置换集合。\n\nFibonacci 数定义为 $F_0=F_1=1$，当 $m\\ge 2$ 时 $F_m=F_{m-1}+F_{m-2}$。Egge 猜想对每个整数 $n\\ge 4$ 都有\n\n$$\n\\lvert F_n(321,1423,3124)\\rvert=F_n+2.\n$$",
+          "title": "Egge 猜想 10.17 式 (41) 中同时避免 321、1423 和 3124 的 Fishburn 置换的 Fibonacci 计数",
+          "value": "Egge 分别计数了同时避免 321 与 1423，以及同时避免 321 与 3124 的两类 Fishburn 置换。该公式给出这两类的交集大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.17, equation (41), p. 39. §1, pp. 1 and 3, defines Fishburn permutations and classical pattern avoidance. §1, p. 4, gives the Fibonacci indexing.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge proposed equation (41) in 2022 and reported verifying it through n = 20. Yujie Du and Philip B. Zhang proved the formula for every n ≥ 4 in Theorem 3.9 of arXiv:2302.13767v3 (2024), using the same Fibonacci indexing.",
+        "revision": "29ff5de319e5d3beadd18758c15e9a9079bc005a",
+        "sha256": "f7b39d18d1b2043953795749734f47ac647029de2dad2bbd63b4d5aa952dc708"
+      },
+      "state": "preparing",
+      "target_digest": "41d342ade34430c8fbde5f531511c0e42b048af26fb839783134bf20da41a3a5"
+    }
+  }
 }
