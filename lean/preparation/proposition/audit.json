@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The default getD value is unreachable at all three positions under the index hypotheses. The last possible j is included.",
+      "clause": "permutations-and-fishburn",
+      "conclusion": "The two tested relations imply πᵢ = πⱼ + 1 < πᵢ₊₁, and each forbidden triple satisfies both tested relations.",
+      "definitions": "Egge v1 §1 p. 1 forbids an adjacent ascent whose first entry exceeds a later entry by exactly one. `List.Perm (List.range' 1 n)` in `avoiders` ranges over precisely the one-line permutations of [n].",
+      "dependencies": "The fixed upstream `FishburnDefs.IsFishburn` is definitionally equal to the frozen predicate, checked against the downloaded Target.lean.",
+      "hypotheses": "`i + 1 < j` and `j < p.length` put all accessed positions inside the list and ensure the first two selected entries are adjacent.",
+      "nonvacuity": "The increasing permutation is Fishburn for every n, because the first entry of any ascent is smaller than every later entry.",
+      "quantifiers": "The negative universal over two zero-based natural indices is equivalent to forbidding the paper’s pair of one-based indices.",
+      "scope_and_credit": "This is the Fishburn condition used by Egge for equation (41). Egge cites the bivincular terminology of Bousquet-Mélou, Claesson, Dukes and Kitaev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No adjacency condition is imposed on the classical patterns. The separate Fishburn condition retains the adjacency and value-gap requirements.",
+      "clause": "classical-patterns",
+      "conclusion": "The patterns [[3, 2, 1], [1, 4, 2, 3], [3, 1, 2, 4]] give exactly the paper’s F_n(321,1423,3124).",
+      "definitions": "For each of these patterns, its ranks are exactly 1 through its maximum and occur once each. The rank map is strictly increasing on those ranks. `Sublist` selects positions in order, and assigning the sorted values of any order-isomorphic subsequence constructs the rank map in the reverse direction.",
+      "dependencies": "The same frozen target was checked against the fixed upstream `NonnestingDefs.Occurs` and `FishburnDefs.avoiders`. The avoider set is contained in the finite set of permutations of `List.range' 1 n`.",
+      "hypotheses": "Length, permutation property, Fishburn avoidance, and the three classical avoidances are simultaneous conditions on each counted list.",
+      "nonvacuity": "All three classical patterns contain a descent, so the increasing permutation is a simultaneous avoider.",
+      "quantifiers": "A member of the counted set must avoid each of the three listed patterns. Each occurrence uses existential rank values and an arbitrary ordered subsequence.",
+      "scope_and_credit": "Egge v1 §1 p. 3 gives the relative-order definition and requires avoiding each pattern. The neighboring conjecture clauses have different bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 the expression is `Nat.fib 5 + 2 = 7`.",
+      "clause": "fibonacci-indexing",
+      "conclusion": "`Nat.fib (n + 1) + 2` is the natural-number value F_n + 2. The constant belongs outside the Fibonacci index.",
+      "definitions": "The shifted Mathlib Fibonacci sequence starts with `Nat.fib 1 = Nat.fib 2 = 1` and satisfies the same recurrence as the source sequence.",
+      "dependencies": "Mathlib.Data.Nat.Fib.Basic supplies `Nat.fib` and the recurrence.",
+      "hypotheses": "Egge v1 §1 p. 4 and §7 p. 24 use F_0 = F_1 = 1. Du–Zhang v3 §3.5 uses the same two initial values.",
+      "nonvacuity": "Both the initial values and the shifted recurrence were checked in the pinned Mathlib environment.",
+      "quantifiers": "The shift applies for every natural n, including every n quantified by the target.",
+      "scope_and_credit": "This is Egge’s source indexing for equation (41) and the same index convention used in Du–Zhang Theorem 3.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Independent enumeration gives 4 avoiders at n = 3 and 7 at n = 4. At n = 3 the expression on the right is 5, so retaining the stated lower bound matters.",
+      "clause": "equation-41",
+      "conclusion": "The target asserts equality of the full simultaneous avoider count with F_n + 2, in the asserted direction.",
+      "definitions": "`ncard` gives the cardinality of the finite set of list representations of the relevant permutations.",
+      "dependencies": "Definition and finiteness checks compile against the exact frozen Target.lean. The later written proof supplies the same all-length count through Lemmas 1.1 and 3.10 and Proposition 3.11.",
+      "hypotheses": "The quantifier’s only size restriction is n ≥ 4. The three avoidance conditions and the Fishburn predicate constrain set membership.",
+      "nonvacuity": "The size condition includes n = 4 and every greater length. The avoider sets are finite and contain the increasing permutation.",
+      "quantifiers": "Equation (41) ranges over every integer n ≥ 4. Natural lengths with `4 ≤ n` specify the same domain.",
+      "scope_and_credit": "Eric S. Egge posed this clause in 2022 in arXiv:2208.01484v1, §10 p. 39. Yujie Du and Philip B. Zhang proved it in arXiv:2302.13767v3, §3.5, Theorem 3.9, and Discrete Mathematics 347(6), 113952 (2024).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d17dd121573acc6913535dde06afe74fdcfd007ed66a752fb5a2f5b09fc2134c",
+  "repository": "lean4human/L4H-20261208-083155-560B-EggeFishburnConjecture1017Equation41",
+  "reviewer_operation": "site-review-tKQIirmDgOi9Cb8dIw7hShV2VF-fmTfTG60OBeqNQjw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed Egge PDF, the HTML anchor S10.E41, the original bilingual publication, and the README and Target.lean at the review commit agree on the domain, Fishburn condition, simultaneous pattern avoidance and F_n + 2. The source defines those terms in §1 and gives the complete formula with its n ≥ 4 bound in §10. The printed + 2 is outside the Fibonacci subscript. Du–Zhang v3 §3.5 proves the full original equation, with the same pattern basis, bound and indexing. The original is appropriately credited to Egge as a conjecture of 2022 and the later result to Du and Zhang.",
+  "source_digest": "f7b39d18d1b2043953795749734f47ac647029de2dad2bbd63b4d5aa952dc708",
+  "target_id": "proposition"
+}
